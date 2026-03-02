@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electrician Website Questionnaire - MJS Electrics</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            color: #1f2937;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+        
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #1f2937;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="url"],
+        input[type="tel"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #f59e0b;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        
+        .checkbox-item label {
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+        
+        .required {
+            color: #ef4444;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+            color: white;
+            flex: 1;
+        }
+        
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #1f2937;
+        }
+        
+        .output-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 6px;
+            display: none;
+        }
+        
+        .output-section.show {
+            display: block;
+        }
+        
+        .output-textarea {
+            width: 100%;
+            min-height: 200px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+        
+        .copy-btn {
+            margin-top: 10px;
+            background: #10b981;
+            color: white;
+        }
+        
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #e5e7eb, transparent);
+            margin: 30px 0;
+        }
+        
+        .section-title {
+            color: #f59e0b;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            margin-top: 10px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ Electrician Website Questionnaire</h1>
+        <p class="subtitle">Help us build the perfect website for your electrical business</p>
+        
+        <form id="questionnaireForm">
+            <div class="section-title">Business Information</div>
+            
+            <div class="form-group">
+                <label for="businessName">Business Name <span class="required">*</span></label>
+                <input type="text" id="businessName" name="businessName" required placeholder="e.g., MJS Electrics">
+            </div>
+            
+            <div class="form-group">
+                <label for="contactName">Your Name <span class="required">*</span></label>
+                <input type="text" id="contactName" name="contactName" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email <span class="required">*</span></label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Phone Number <span class="required">*</span></label>
+                <input type="tel" id="phone" name="phone" required placeholder="e.g., 555-123-4567">
+            </div>
+            
+            <div class="form-group">
+                <label for="businessType">Type of Electrical Business <span class="required">*</span></label>
+                <select id="businessType" name="businessType" required>
+                    <option value="">Select one...</option>
+                    <option value="residential">Residential Electrician</option>
+                    <option value="commercial">Commercial Electrician</option>
+                    <option value="industrial">Industrial Electrician</option>
+                    <option value="both-res-com">Residential & Commercial</option>
+                    <option value="full-service">Full Service (Residential, Commercial, Industrial)</option>
+                    <option value="specialty">Specialty Services (e.g., EV chargers, smart home)</option>
+                </select>
+            </div>
+            
+            <div class="section-divider"></div>
+            <div class="section-title">Services & Specializations</div>
+            
+            <div class="form-group">
+                <label>What services do you offer? (Select all that apply) <span class="required">*</span></label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="service-emergency" name="services" value="emergency" required>
+                        <label for="service-emergency">24/7 Emergency Service</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="service-installation" name="services" value="installation">
+                        <label for="service-installation">Electrical Installation</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="service-rewiring" name="services" value="rewiring">
+                        <label for="service-rewiring">Rewiring</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="service-repair" name="services" value="repair">
+                        <label for="service-repair">Electrical Repairs</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="service-panel" name="services" value="panel">
+                        <label for="service-panel">Panel Upgrades</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="service-outlets" name="services" value="outlets">
+                        <label for="service-outlets">Outlet & Switch Installation</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="service-lighting" name="services" value="lighting">
+                        <label for="service-lighting">Lighting Installation</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="service-ev" name="services" value="ev-chargers">
+                        <label for="service-ev">EV Charger Installation</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="service-smart" name="services" value="smart-home">
+                        <label for="service-smart">Smart Home Automation</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="service-security" name="services" value="security">
+                        <label for="service-security">Security System Wiring</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="service-inspection" name="services" value="inspection">
+                        <label for="service-inspection">Electrical Inspections</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="service-maintenance" name="services" value="maintenance">
+                        <label for="service-maintenance">Maintenance Contracts</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="serviceAreas">Service Areas (Cities/Towns/Regions) <span class="required">*</span></label>
+                <textarea id="serviceAreas" name="serviceAreas" required placeholder="List the areas you serve, e.g., London, Manchester, Birmingham..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="specialties">Specialties or Unique Selling Points</label>
+                <textarea id="specialties" name="specialties" placeholder="What makes your business unique? Any special certifications or expertise?"></textarea>
+            </div>
+            
+            <div class="section-divider"></div>
+            <div class="section-title">Certifications & Credentials</div>
+            
+            <div class="form-group">
+                <label>Certifications & Licenses (Select all that apply)</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="cert-niceic" name="certifications" value="NICEIC">
+                        <label for="cert-niceic">NICEIC Registered</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="cert-napit" name="certifications" value="NAPIT">
+                        <label for="cert-napit">NAPIT Registered</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="cert-elecsa" name="certifications" value="ELECSA">
+                        <label for="cert-elecsa">ELECSA Registered</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="cert-part-p" name="certifications" value="Part P">
+                        <label for="cert-part-p">Part P Certified</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="cert-18th" name="certifications" value="18th Edition">
+                        <label for="cert-18th">18th Edition Wiring Regulations</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="cert-insured" name="certifications" value="Fully Insured">
+                        <label for="cert-insured">Fully Insured</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="cert-years" name="certifications" value="Years Experience">
+                        <label for="cert-years">Years of Experience</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="yearsExperience">Years of Experience</label>
+                <input type="text" id="yearsExperience" name="yearsExperience" placeholder="e.g., 15+ years">
+            </div>
+            
+            <div class="section-divider"></div>
+            <div class="section-title">Website Goals & Features</div>
+            
+            <div class="form-group">
+                <label>What do you want your website to do? (Select all that apply) <span class="required">*</span></label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="goal-leads" name="goals" value="generate-leads" required>
+                        <label for="goal-leads">Generate Leads/Inquiries</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="goal-bookings" name="goals" value="online-booking">
+                        <label for="goal-bookings">Online Booking/Quotes</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="goal-showcase" name="goals" value="showcase-work">
+                        <label for="goal-showcase">Showcase Previous Work</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="goal-info" name="goals" value="provide-info">
+                        <label for="goal-info">Provide Service Information</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="goal-testimonials" name="goals" value="testimonials">
+                        <label for="goal-testimonials">Display Customer Reviews</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="goal-emergency" name="goals" value="emergency-contact">
+                        <label for="goal-emergency">Promote Emergency Services</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Website Features Needed (Select all that apply)</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="feature-contact-form" name="features" value="contact-form">
+                        <label for="feature-contact-form">Contact Form</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="feature-quote" name="features" value="quote-request">
+                        <label for="feature-quote">Quote Request Form</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="feature-gallery" name="features" value="photo-gallery">
+                        <label for="feature-gallery">Photo Gallery (Before/After)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="feature-testimonials" name="features" value="testimonials">
+                        <label for="feature-testimonials">Customer Testimonials</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="feature-map" name="features" value="service-area-map">
+                        <label for="feature-map">Service Area Map</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="feature-blog" name="features" value="blog">
+                        <label for="feature-blog">Blog/Electrical Tips</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="feature-emergency" name="features" value="emergency-banner">
+                        <label for="feature-emergency">Emergency Call Banner</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="feature-social" name="features" value="social-media">
+                        <label for="feature-social">Social Media Links</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="pagesNeeded">What pages do you need? (e.g., Home, Services, About, Contact, Gallery, etc.)</label>
+                <textarea id="pagesNeeded" name="pagesNeeded" placeholder="List all pages you want on your website..."></textarea>
+            </div>
+            
+            <div class="section-divider"></div>
+            <div class="section-title">Design & Style</div>
+            
+            <div class="form-group">
+                <label for="referenceSites">Reference Websites (URLs)</label>
+                <textarea id="referenceSites" name="referenceSites" placeholder="Paste URLs of electrician or trade websites you like (one per line)"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>What style/feel do you want? (Select all that apply)</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="style-professional" name="style" value="professional">
+                        <label for="style-professional">Professional & Trustworthy</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="style-modern" name="style" value="modern">
+                        <label for="style-modern">Modern & Clean</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="style-bold" name="style" value="bold">
+                        <label for="style-bold">Bold & Eye-Catching</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="style-local" name="style" value="local-friendly">
+                        <label for="style-local">Local & Friendly</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="style-emergency" name="style" value="emergency-focused">
+                        <label for="style-emergency">Emergency Service Focused</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="brandColors">Brand Colors (if you have them)</label>
+                <input type="text" id="brandColors" name="brandColors" placeholder="e.g., Yellow and black, Blue and white, etc.">
+            </div>
+            
+            <div class="section-divider"></div>
+            <div class="section-title">Content & Materials</div>
+            
+            <div class="form-group">
+                <label for="existingContent">What content do you already have?</label>
+                <textarea id="existingContent" name="existingContent" placeholder="Do you have photos of your work? A logo? Business description? List what you have..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="contentNeeded">What content needs to be created?</label>
+                <textarea id="contentNeeded" name="contentNeeded" placeholder="What text, photos, or other content do you need help creating?"></textarea>
+            </div>
+            
+            <div class="section-divider"></div>
+            <div class="section-title">Technical Details</div>
+            
+            <div class="form-group">
+                <label for="domain">Do you have a domain name?</label>
+                <input type="text" id="domain" name="domain" placeholder="e.g., mjselectrics.co.uk">
+            </div>
+            
+            <div class="form-group">
+                <label>Additional Requirements</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="req-mobile" name="requirements" value="mobile-responsive" checked>
+                        <label for="req-mobile">Mobile Responsive (Essential)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="req-seo" name="requirements" value="seo">
+                        <label for="req-seo">SEO Optimization (Google Search)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="req-analytics" name="requirements" value="analytics">
+                        <label for="req-analytics">Google Analytics</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="req-fast" name="requirements" value="fast-loading">
+                        <label for="req-fast">Fast Loading Speed</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-divider"></div>
+            <div class="section-title">Timeline & Budget</div>
+            
+            <div class="form-group">
+                <label for="timeline">When do you need the website?</label>
+                <select id="timeline" name="timeline">
+                    <option value="">Select one...</option>
+                    <option value="asap">As soon as possible</option>
+                    <option value="2weeks">Within 2 weeks</option>
+                    <option value="1month">Within 1 month</option>
+                    <option value="2-3months">2-3 months</option>
+                    <option value="flexible">Flexible</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="budget">Budget Range (Optional)</label>
+                <select id="budget" name="budget">
+                    <option value="">Prefer not to say</option>
+                    <option value="under-1k">Under £1,000</option>
+                    <option value="1k-2k">£1,000 - £2,000</option>
+                    <option value="2k-3k">£2,000 - £3,000</option>
+                    <option value="3k-5k">£3,000 - £5,000</option>
+                    <option value="5k-plus">£5,000+</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="additionalNotes">Anything else we should know?</label>
+                <textarea id="additionalNotes" name="additionalNotes" placeholder="Any specific requirements, questions, or additional information..."></textarea>
+            </div>
+            
+            <div class="button-group">
+                <button type="button" class="btn-secondary" onclick="clearForm()">Clear Form</button>
+                <button type="submit" class="btn-primary">Generate Response</button>
+            </div>
+        </form>
+        
+        <div class="output-section" id="outputSection">
+            <h3>Copy the text below and paste it back:</h3>
+            <textarea id="outputText" class="output-textarea" readonly></textarea>
+            <button type="button" class="copy-btn" onclick="copyToClipboard()">Copy to Clipboard</button>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('questionnaireForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            generateOutput();
+        });
+        
+        function generateOutput() {
+            const formData = new FormData(document.getElementById('questionnaireForm'));
+            const data = {};
+            
+            // Get all form values
+            for (let [key, value] of formData.entries()) {
+                if (data[key]) {
+                    // Handle multiple values (checkboxes)
+                    if (Array.isArray(data[key])) {
+                        data[key].push(value);
+                    } else {
+                        data[key] = [data[key], value];
+                    }
+                } else {
+                    data[key] = value;
+                }
+            }
+            
+            // Format output
+            let output = "=== ELECTRICIAN WEBSITE QUESTIONNAIRE ===\n\n";
+            
+            output += "BUSINESS INFORMATION:\n";
+            output += `Business Name: ${data.businessName || 'N/A'}\n`;
+            output += `Contact Name: ${data.contactName || 'N/A'}\n`;
+            output += `Email: ${data.email || 'N/A'}\n`;
+            output += `Phone: ${data.phone || 'N/A'}\n`;
+            output += `Business Type: ${data.businessType || 'N/A'}\n\n`;
+            
+            output += "SERVICES & SPECIALIZATIONS:\n";
+            const services = Array.isArray(data.services) ? data.services : (data.services ? [data.services] : []);
+            output += `Services Offered: ${services.length > 0 ? services.join(', ') : 'None selected'}\n`;
+            output += `Service Areas: ${data.serviceAreas || 'N/A'}\n`;
+            output += `Specialties: ${data.specialties || 'N/A'}\n\n`;
+            
+            output += "CERTIFICATIONS & CREDENTIALS:\n";
+            const certifications = Array.isArray(data.certifications) ? data.certifications : (data.certifications ? [data.certifications] : []);
+            output += `Certifications: ${certifications.length > 0 ? certifications.join(', ') : 'None selected'}\n`;
+            output += `Years of Experience: ${data.yearsExperience || 'N/A'}\n\n`;
+            
+            output += "WEBSITE GOALS & FEATURES:\n";
+            const goals = Array.isArray(data.goals) ? data.goals : (data.goals ? [data.goals] : []);
+            output += `Website Goals: ${goals.length > 0 ? goals.join(', ') : 'None selected'}\n`;
+            const features = Array.isArray(data.features) ? data.features : (data.features ? [data.features] : []);
+            output += `Features Needed: ${features.length > 0 ? features.join(', ') : 'None selected'}\n`;
+            output += `Pages Needed: ${data.pagesNeeded || 'N/A'}\n\n`;
+            
+            output += "DESIGN & STYLE:\n";
+            output += `Reference Sites:\n${data.referenceSites ? data.referenceSites.split('\n').map(url => `  - ${url.trim()}`).filter(url => url !== '  -').join('\n') : 'None provided'}\n`;
+            const styles = Array.isArray(data.style) ? data.style : (data.style ? [data.style] : []);
+            output += `Style Preferences: ${styles.length > 0 ? styles.join(', ') : 'None selected'}\n`;
+            output += `Brand Colors: ${data.brandColors || 'N/A'}\n\n`;
+            
+            output += "CONTENT & MATERIALS:\n";
+            output += `Existing Content: ${data.existingContent || 'N/A'}\n`;
+            output += `Content Needed: ${data.contentNeeded || 'N/A'}\n\n`;
+            
+            output += "TECHNICAL DETAILS:\n";
+            output += `Domain: ${data.domain || 'N/A'}\n`;
+            const requirements = Array.isArray(data.requirements) ? data.requirements : (data.requirements ? [data.requirements] : []);
+            output += `Additional Requirements: ${requirements.length > 0 ? requirements.join(', ') : 'None selected'}\n\n`;
+            
+            output += "TIMELINE & BUDGET:\n";
+            output += `Timeline: ${data.timeline || 'N/A'}\n`;
+            output += `Budget: ${data.budget || 'N/A'}\n\n`;
+            
+            output += "ADDITIONAL NOTES:\n";
+            output += `${data.additionalNotes || 'None'}\n`;
+            
+            document.getElementById('outputText').value = output;
+            document.getElementById('outputSection').classList.add('show');
+            document.getElementById('outputSection').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function copyToClipboard() {
+            const textarea = document.getElementById('outputText');
+            textarea.select();
+            document.execCommand('copy');
+            alert('Copied to clipboard!');
+        }
+        
+        function clearForm() {
+            if (confirm('Are you sure you want to clear all form data?')) {
+                document.getElementById('questionnaireForm').reset();
+                document.getElementById('outputSection').classList.remove('show');
+            }
+        }
+    </script>
+</body>
+</html>
